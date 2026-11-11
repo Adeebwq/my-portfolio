@@ -194,36 +194,40 @@ const About = () => {
       {/* OVERLAY WINDOW AND SCROLL DISC */}
       {showOverlay && (
         <div
-          ref={overlayContainerRef} // <-- Ref is now on the container
+          ref={overlayContainerRef}
           style={{
             position: 'absolute',
             left: '50%',
             top: '50%',
             transform: 'translate(-50%, -50%)',
-            width: '95vw',
-            maxWidth: '800px',
-            height: 'min(900px, 75vh)',
+            width: '100vw',           /* Full width of phone */
+            height: '100vh',          /* Full height of phone */
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
             zIndex: 200,
             pointerEvents: 'none',
-            willChange: 'transform, opacity' // Performance fix
+            willChange: 'transform, opacity'
           }}
         >
-          <img
-            src={overlayImage}
-            alt="overlay"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' }}
-          />
-          <div style={{
-            position: 'absolute',
-            right: '5%',
-            top: '53%',
-            transform: 'translateY(-50%) scale(0.6)',
-            zIndex: 300,
-            pointerEvents: 'auto',
-          }}
-            className="absolute right-0 md:right-[30px] top-[53%] -translate-y-1/2 scale-[0.45] md:scale-100 origin-right z-[300] pointer-events-auto"
-          >
-            <ThreeDisc radius={180} itemHeight={80} />
+          <div style={{ position: 'relative', width: '92vw', maxWidth: '800px', height: '85vh' }}>
+            <img
+              src={overlayImage}
+              alt="overlay"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',   /* Forces image to squeeze into the box without breaking aspect ratio */
+                pointerEvents: 'none'
+              }}
+            />
+
+            {/* Disc positioned relative to the image container */}
+            <div
+              className="absolute top-1/2 -translate-y-1/2 md:right-[4%] scale-[0.5] md:scale-100 origin-right z-[300] pointer-events-auto"
+            >
+              <ThreeDisc radius={180} itemHeight={80} />
+            </div>
           </div>
         </div>
       )}
