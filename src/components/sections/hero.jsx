@@ -115,7 +115,7 @@ const Hero = () => {
   }}
 >
   {/* size control */}
-  <div className='relative inline-flex flex-col items-center scale-[1.8] md:scale-[1.5] origin-center md:origin-left transition-transform duration-200 hover:scale-[1.85] md:hover:scale-[1.9] active:scale-[1.05] md:active:scale-[1.15] bottom-20'>
+  <div className='relative inline-flex flex-col items-center scale-[1.8] md:scale-[1.5] origin-center md:origin-left transition-transform duration-200 hover:scale-[1.85] md:hover:scale-[1.9] active:scale-[1.05] md:active:scale-[1.15]'>
     <Button text="See My Work" />
 
     {/* Underline */}
