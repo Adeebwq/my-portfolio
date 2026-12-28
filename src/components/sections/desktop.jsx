@@ -200,8 +200,8 @@ export default function RetroDesktop({
     { type: "poster", title: "Poster — Lam Multimedia", url: "https://drive.google.com/file/d/1ZH2ztY5gP28B6T2Wek6dmq8kECjDn_tR/view?usp=sharing" },
     { type: "poster", title: "Poster — YT Thumbnail-2", url: "https://drive.google.com/file/d/1cqwZbBdSduhoQztXMq1G8It9y_1EHScp/view?usp=sharing" },
     { type: "poster", title: "Poster — YT Thumbnail-2", url: "https://drive.google.com/file/d/1cqwZbBdSduhoQztXMq1G8It9y_1EHScp/view?usp=sharing" },
-    { type: "video", title: "Reel", url: "https://www.instagram.com/reel/DMfvZ3pBWyk/?dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" },
-    { type: "video", title: "Reel", url: "https://www.instagram.com/reel/DMSVGXKhFE5/?mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" },
+    { type: "video", title: "Reel-YT", url: "https://www.instagram.com/reel/DMfvZ3pBWyk/?dlrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" },
+    { type: "video", title: "Reel-YT", url: "https://www.instagram.com/reel/DMSVGXKhFE5/?mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==" },
   ];
 
   const filteredItems = CREATIVE_ITEMS.filter((item) => {

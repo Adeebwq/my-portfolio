@@ -61,13 +61,11 @@ html {
   pointer-events: none;
 }
 
-/* Ensures backgrounds don't hide the sky */
 .hero,
 .about-section {
   background-color: transparent;
 }
 
-/* Handles drifting for the clouds and birds in About.jsx and Desktop.jsx */
 .drift-anim {
   left: -20%;
   animation-name: driftLeftToRight;

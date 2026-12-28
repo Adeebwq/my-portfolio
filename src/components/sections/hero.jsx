@@ -80,7 +80,7 @@ const Hero = () => {
               {/* Image Content */}
               <div className="p-2 bg-black m-1 border border-black flex-grow flex items-center justify-center overflow-hidden aspect-[3/4]">
                 <img
-                  src="/ascii.png"
+                  src="/pfp.jpeg"
                   style={{ width: '100%', height: '100%', objectFit: 'contain', imageRendering: 'pixelated' }}
                 />
               </div>
@@ -88,7 +88,6 @@ const Hero = () => {
               {/* Status Bar */}
               <div className="px-2 py-1 text-[10px] border-t-2 border-black bg-[#ece9d8] flex justify-between font-bold shrink-0">
                 <span>ASCII_RENDER.MODE</span>
-                <span>100%</span>
               </div>
             </div>
           </div>
@@ -116,7 +115,7 @@ const Hero = () => {
   }}
 >
   {/* size control */}
-  <div className='relative inline-flex flex-col items-center scale-[1.8] md:scale-[1.5] origin-center md:origin-left transition-transform duration-200 hover:scale-[1.85] md:hover:scale-[1.9] active:scale-[1.05] md:active:scale-[1.15]'>
+  <div className='relative inline-flex flex-col items-center scale-[1.8] md:scale-[1.5] origin-center md:origin-left transition-transform duration-200 hover:scale-[1.85] md:hover:scale-[1.9] active:scale-[1.05] md:active:scale-[1.15] bottom-20'>
     <Button text="See My Work" />
 
     {/* Underline */}
