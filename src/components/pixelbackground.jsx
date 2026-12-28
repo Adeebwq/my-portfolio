@@ -103,7 +103,7 @@ const PixelBackground = ({ cloudImages = [], windImage = '' }) => {
         this.img = loadedClouds.length > 0 ? loadedClouds[Math.floor(Math.random() * loadedClouds.length)] : null;
     
     // CHANGE THIS: Lower the scale to 0.5 or 1 so the whole sheet fits on screen
-    this.scale = 1.3; 
+    this.scale = 1; 
 
         this.reset(true);
       }

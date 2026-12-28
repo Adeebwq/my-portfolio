@@ -49,7 +49,7 @@ const Hero = () => {
 
           {/* 1. "Hey! I'm" (Top on mobile, Top-Left on desktop) */}
           <div className='order-1 md:order-none md:col-start-1 md:row-start-1 text-center md:text-left'>
-            <h1 className="hero-text-anim text-4xl md:text-6xl font-bold leading-tight text-white drop-shadow-[3px_3px_0_rgba(0,0,0,0.8)]">
+            <h1 className="hero-text-anim text-4xl md:text-6xl font-bold leading-tight text-black drop-shadow-[3px_3px_0_rgba(0,0,0,0.4)]">
               Hey! I'm
             </h1>
           </div>
@@ -79,10 +79,9 @@ const Hero = () => {
               </div>
 
               {/* Image Content */}
-              <div className="p-2 bg-white m-1 border border-black flex-grow flex items-center justify-center overflow-hidden aspect-[3/4]">
+              <div className="p-2 bg-black m-1 border border-black flex-grow flex items-center justify-center overflow-hidden aspect-[3/4]">
                 <img
-                  src="/ascii-portrait.png"
-                  alt="Adeeb Mohamed ASCII Portrait"
+                  src="/ascii.png"
                   style={{ width: '100%', height: '100%', objectFit: 'contain', imageRendering: 'pixelated' }}
                 />
               </div>
@@ -97,14 +96,14 @@ const Hero = () => {
 
           {/* 3. "Adeeb Mohamed" (Below card on mobile, Middle-Left on desktop) */}
           <div className='order-3 md:order-none md:col-start-1 md:row-start-2 text-center md:text-left mt-4 md:mt-0'>
-            <h1 className="hero-text-anim text-4xl md:text-6xl font-bold leading-tight text-white drop-shadow-[3px_3px_0_rgba(0,0,0,0.8)]">
+            <h1 className="hero-text-anim text-4xl md:text-6xl font-bold leading-tight text-black drop-shadow-[3px_3px_0_rgba(0,0,0,0.4)]">
               Adeeb Mohamed
             </h1>
           </div>
 
           {/* 4. Button (Bottom on mobile, Bottom-Left on desktop) */}
           <div
-            className='order-4 md:order-none md:col-start-1 md:row-start-3 flex justify-center md:justify-start mt-2 md:mt-0'
+            className='order-4 md:col-start-1 md:row-start-3 flex justify-center md:justify-start mt-2 md:mt-0'
             ref={buttonRef}
             onClick={() => {
               const el = document.getElementById("desktop");

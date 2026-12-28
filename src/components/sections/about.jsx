@@ -205,7 +205,7 @@ const About = () => {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            zIndex: 200,
+            zIndex: 100,
             pointerEvents: 'none',
             willChange: 'transform, opacity'
           }}
