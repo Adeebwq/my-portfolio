@@ -41,9 +41,8 @@ export default function Disc({ radius = 150, itemHeight = 100, isAutoRotating = 
     rotationRef.current = rotation;
   }, [rotation]);
 
-  // --- SMOOTH AUTO ROTATION LOOP ---
+  // Loop
   useEffect(() => {
-    // Only auto-rotate if the component is visible AND not being dragged
     if (!isVisible || !isAutoRotating || isVisualDragging) return;
 
     let animationFrameId;
@@ -116,11 +115,11 @@ export default function Disc({ radius = 150, itemHeight = 100, isAutoRotating = 
         cursor: isVisualDragging ? 'grabbing' : 'grab',
         userSelect: 'none',
 
-        // --- POP UP ANIMATION STYLES ---
+        //POP UP ANIMATION
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'scale(1)' : 'scale(0.3)',
         transition: 'opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)', // Smooth bounce-up effect
-        // -------------------------------
+        //
       }}
     >
       <div style={{

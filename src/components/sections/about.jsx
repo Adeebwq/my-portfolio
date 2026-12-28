@@ -193,44 +193,58 @@ const About = () => {
 
       {/* OVERLAY WINDOW AND SCROLL DISC */}
       {showOverlay && (
-        <div
-          ref={overlayContainerRef}
-          style={{
-            position: 'absolute',
-            left: '50%',
-            top: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '100vw',           /* Full width of phone */
-            height: '100vh',          /* Full height of phone */
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            zIndex: 200,
-            pointerEvents: 'none',
-            willChange: 'transform, opacity'
-          }}
-        >
-          <div style={{ position: 'relative', width: '92vw', maxWidth: '800px', height: '85vh' }}>
-            <img
-              src={overlayImage}
-              alt="overlay"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',   /* Forces image to squeeze into the box without breaking aspect ratio */
-                pointerEvents: 'none'
-              }}
-            />
+  <div
+    ref={overlayContainerRef}
+    style={{
+      position: 'absolute',
+      inset: 0,                 // replaces left/top/50% + 100vw/100vh
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      zIndex: 100,
+      pointerEvents: 'none',
+      overflow: 'hidden',       // prevents scaled image from bleeding out
+      willChange: 'transform, opacity'
+    }}
+  >
+    <div
+      style={{
+        position: 'relative',
+        width: '92vw',
+        maxWidth: '800px',
+        height: '80vh',         // slightly shorter on mobile so nav/bottom don't clip it
+      }}
+      className="md:h-[85vh]"
+    >
+      <img
+        src={overlayImage}
+        alt="overlay"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          objectPosition: 'center',
+          maxWidth: '100%',
+          maxHeight: '100%',
+          display: 'block',     // removes inline baseline gap
+          pointerEvents: 'none'
+        }}
+      />
 
-            {/* Disc positioned relative to the image container */}
-            <div
-              className="absolute top-1/2 -translate-y-1/2 scale-[0.5] md:scale-100 origin-right z-300 pointer-events-auto"
-            >
-              <ThreeDisc radius={180} itemHeight={80} />
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Disc: add mobile right positioning + smaller mobile scale */}
+      <div
+        className="
+          absolute top-1/2 -translate-y-1/2
+          right-[4%] md:right-[7%]
+          scale-[0.4] md:scale-95
+          origin-right z-[300] pointer-events-auto
+        "
+      >
+        <ThreeDisc radius={180} itemHeight={80} />
+      </div>
+    </div>
+  </div>
+)}
     </section>
   )
 }

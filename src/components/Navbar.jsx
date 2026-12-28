@@ -8,7 +8,6 @@ const Navbar = ({ setContactOpen }) => {
         }
     };
 
-    // 👇 NEW FUNCTION: Scrolls to desktop, then opens popup
     const handleContactClick = () => {
         setContactOpen(true);
         scrollToSection('desktop');
@@ -19,7 +18,7 @@ const Navbar = ({ setContactOpen }) => {
 
     return (
         <nav
-            className="fixed top-0 left-0 w-full z-[99999] flex justify-center gap-3 md:gap-10 px-2 py-4 md:py-8 flex-wrap"
+            className="fixed top-0 left-0 w-full z-99999 flex justify-center gap-3 md:gap-10 px-2 py-4 md:py-8 flex-wrap"
             style={{
                 fontFamily: "'Bitcount Prop double'",
             }}
@@ -38,8 +37,7 @@ const Navbar = ({ setContactOpen }) => {
                 Projects
                 <span className={underlineClass}></span>
             </button>
-
-            {/* 👇 CHANGED TO USE THE NEW FUNCTION 👇 */}
+            
             <button onClick={handleContactClick} className={linkClass}>
                 Contact Me
                 <span className={underlineClass}></span>

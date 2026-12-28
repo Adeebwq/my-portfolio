@@ -44,17 +44,16 @@ const Hero = () => {
 
       <header className='flex flex-col justify-center w-full md:px-20 px-5 relative z-10 min-h-screen pt-28 pb-12'>
 
-        {/* Grid Layout to control mobile ordering */}
+        {/* mobile ordering */}
         <div className='max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center'>
 
-          {/* 1. "Hey! I'm" (Top on mobile, Top-Left on desktop) */}
-          <div className='order-1 md:order-none md:col-start-1 md:row-start-1 text-center md:text-left'>
+          <div className='order-1 md:order-none md:col-start-1 md:row-start-1 md:self-end text-center md:text-left px-4 md:px-0 z-10'>
             <h1 className="hero-text-anim text-4xl md:text-6xl font-bold leading-tight text-black drop-shadow-[3px_3px_0_rgba(0,0,0,0.4)]">
               Hey! I'm
             </h1>
           </div>
 
-          {/* 2. ASCII Card (Middle on mobile, Right side on desktop) */}
+          {/* 2. ASCII Card*/}
           <div
             ref={cardRef}
             className='order-2 md:order-none md:col-start-2 md:row-start-1 md:row-span-3 flex justify-center'
@@ -94,24 +93,39 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* 3. "Adeeb Mohamed" (Below card on mobile, Middle-Left on desktop) */}
-          <div className='order-3 md:order-none md:col-start-1 md:row-start-2 text-center md:text-left mt-4 md:mt-0'>
+          {/* bottom text */}
+          <div className='order-3 md:order-none md:col-start-1 md:row-start-2 md:self-start text-center md:text-left mt-2 md:mt-0 px-4 md:px-0 z-10'>
             <h1 className="hero-text-anim text-4xl md:text-6xl font-bold leading-tight text-black drop-shadow-[3px_3px_0_rgba(0,0,0,0.4)]">
               Adeeb Mohamed
             </h1>
           </div>
 
-          {/* 4. Button (Bottom on mobile, Bottom-Left on desktop) */}
-          <div
-            className='order-4 md:col-start-1 md:row-start-3 flex justify-center md:justify-start mt-2 md:mt-0'
-            ref={buttonRef}
-            onClick={() => {
-              const el = document.getElementById("desktop");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            <Button text="See My Work" />
-          </div>
+        {/* 4. Button */}
+<div
+  className='order-4 md:col-start-1 md:row-start-3 md:self-start flex justify-center md:justify-start mt-4 md:mt-6 mb-6 md:mb-10 leading-tight text-black drop-shadow-[3px_3px_0_rgba(0,0,0,0.4)] z-10 cursor-pointer select-none'
+  ref={buttonRef}
+  onClick={(e) => {
+    const line = e.currentTarget.querySelector('[data-underline]')
+    if (line) {
+      line.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
+      line.style.transform = 'scaleX(1)'
+    }
+
+    const el = document.getElementById("desktop")
+    if (el) el.scrollIntoView({ behavior: "smooth" })
+  }}
+>
+  {/* size control */}
+  <div className='relative inline-flex flex-col items-center scale-[1.8] md:scale-[1.5] origin-center md:origin-left transition-transform duration-200 hover:scale-[1.85] md:hover:scale-[1.9] active:scale-[1.05] md:active:scale-[1.15]'>
+    <Button text="See My Work" />
+
+    {/* Underline */}
+    <span
+      data-underline
+      className='block w-full h-[3px] md:h-[4px] mt-1 bg-black rounded-full origin-left scale-x-0'
+    />
+  </div>
+</div>
 
         </div>
       </header>

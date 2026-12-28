@@ -83,8 +83,7 @@ const PixelBackground = ({ cloudImages = [], windImage = '' }) => {
       
       tempCanvas.width = frameStr[0].length * pixelSize;
       tempCanvas.height = frameStr.length * pixelSize;
-      
-      // Changed from white to a very dark blue/black silhouette
+  
       tempCtx.fillStyle = '#0f172a'; 
       
       for(let y = 0; y < frameStr.length; y++) {
@@ -102,7 +101,6 @@ const PixelBackground = ({ cloudImages = [], windImage = '' }) => {
       constructor() {
         this.img = loadedClouds.length > 0 ? loadedClouds[Math.floor(Math.random() * loadedClouds.length)] : null;
     
-    // CHANGE THIS: Lower the scale to 0.5 or 1 so the whole sheet fits on screen
     this.scale = 1; 
 
         this.reset(true);
@@ -129,7 +127,7 @@ class Bird {
         this.width = birdSpriteFrames[0].width;
         this.height = birdSpriteFrames[0].height;
         
-        // Increased scale drastically so they are highly visible
+        
         this.scale = 0.5; 
         
         this.reset(true);

@@ -2,15 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Link } from "react-router-dom"; // <-- THIS FIXES THE CRASH
 
-/* ================================================================== */
-/*  Icons                                                             */
-/* ================================================================== */
 
-/* ================================================================== */
-/*  Custom Icons (Replace paths with your actual filenames)           */
-/* ================================================================== */
-
-// 1. Desktop Computer Icon (48x48 or 64x64 recommended)
+// 1. Desktop Computer Icon 
 export const RetroComputerIcon = () => (
   <img
     src="/this pc copy.png"
@@ -20,7 +13,7 @@ export const RetroComputerIcon = () => (
   />
 );
 
-// 2. Folder Icon (48x48 or 64x64 recommended)
+// 2. Folder Icon
 export const RetroFolderIcon = () => (
   <img
     src="/folder icon copy.png"
@@ -30,7 +23,7 @@ export const RetroFolderIcon = () => (
   />
 );
 
-// 3. Tiny Video Icon (16x16 recommended)
+// 3. Tiny Video Icon
 const PixelVideoIcon = () => (
   <img
     src="/vid icon.png"
@@ -40,7 +33,7 @@ const PixelVideoIcon = () => (
   />
 );
 
-// 4. Tiny Poster/Image Icon (16x16 recommended)
+// 4. Tiny Poster/Image Icon
 const PixelImageIcon = () => (
   <img
     src="/image pixel icon.png"
@@ -112,13 +105,13 @@ export default function RetroDesktop({
       });
     }
   }, [explorerOpen]);
-  // Tell GSAP to center the Contact window and take over its transform
+  // GSAP center Contact window 
   useEffect(() => {
     if (contactOpen && contactRef.current) {
       gsap.set(contactRef.current, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
     }
   }, [contactOpen]);
-  // Hill and taskbar intro animation
+  // Hill and taskbar animation
   useEffect(() => {
     if (!sectionRef.current) return;
     const observer = new IntersectionObserver(
@@ -185,7 +178,7 @@ export default function RetroDesktop({
 
   const addressString = "C:\\Documents and Settings\\SilentHill\\My Documents" + (path.length ? "\\" + path.join("\\") : "");
 
-  // POSTER AND VID UPLOAD
+  // POSTER AND VID UPDATION
   const CREATIVE_ITEMS = [
     { type: "poster", title: "Mulearn — SIH Trial", url: "https://drive.google.com/file/d/1MpB0epgGXoL0bvNuNwoMiUBaOBooMeKB/view?usp=sharing" },
     { type: "poster", title: "Mulearn — Independence Day", url: "https://drive.google.com/file/d/1WPj9UwGCe8ihsySMhvgkKHMhgE7H7AbE/view?usp=sharing" },
@@ -237,7 +230,6 @@ export default function RetroDesktop({
     if (path.length === 1 && path[0] === "projects") {
       return (
         <div className="flex gap-6">
-          {/* THIS IS THE FIX: Using Link instead of <a> */}
           <Link to="/technical" className="folder-item" title="Open technical projects">
             <span className="w-12 h-12 flex items-center justify-center"><RetroFolderIcon /></span>
             <span>{technicalLabel}</span>
@@ -290,7 +282,7 @@ export default function RetroDesktop({
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("adeebmohamed02@gmail.com"); // <-- PUT YOUR EMAIL HERE
+    navigator.clipboard.writeText("adeebmohamed02@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -395,12 +387,11 @@ export default function RetroDesktop({
       {/* ---------------- Contact Popup ---------------- */}
       {contactOpen && (
         <div
-          ref={contactRef} // <-- Added ref
+          ref={contactRef} 
           style={{
             position: 'absolute',
             top: '50%',
             left: '50%',
-            // transform: 'translate(-50%, -50%)', <-- REMOVED
             zIndex: 2000,
             width: '90vw',
             maxWidth: '550px',
@@ -412,7 +403,7 @@ export default function RetroDesktop({
             borderRadius: '4px',
           }}
         >
-          {/* Titlebar with drag event */}
+          {/* Titlebar drag event */}
           <div
             className="xp-titlebar"
             onPointerDown={(e) => startDrag(e, contactRef)} // <-- Added drag
@@ -432,7 +423,7 @@ export default function RetroDesktop({
           {/* Content Area */}
           <div style={{ padding: '50px 30px', textAlign: 'center', background: '#fff', margin: '4px', border: '1px solid #aca899' }}>
 
-            {/* The new laser sweep text */}
+            {/* laser sweep animation */}
             <h2
               className="contact-sweep-text"
               style={{
@@ -445,7 +436,7 @@ export default function RetroDesktop({
               CONTACT ME !
             </h2>
 
-            {/* Logos Row */}
+            {/* Contact Row */}
             <div style={{ display: 'flex', justifyContent: 'center', gap: '36px', flexWrap: 'wrap' }}>
 
               <a href="https://github.com/Adeebwq" target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
@@ -487,11 +478,10 @@ export default function RetroDesktop({
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  // Slight adjustment to align with the other icons
                 }}
               >
                 <img
-                  src="/gmail.png" // <-- Your image path
+                  src="/gmail.png"
                   alt="Gmail"
                   style={{
                     width: '56px',
@@ -503,7 +493,6 @@ export default function RetroDesktop({
                   className="hover:scale-110"
                 />
 
-                {/* Tiny visual feedback below the icon */}
                 <span style={{
                   fontSize: '16px',
                   fontWeight: 600,
