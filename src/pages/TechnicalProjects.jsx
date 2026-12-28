@@ -23,8 +23,8 @@ const PROJECTS = [
         title: 'Custom SPO2',
         category: 'kicad',
         year: '2026',
-        blurb: '25W stereo class-D amplifier on a compact PCB',
-        description: 'A TPA3116-based stereo class-D audio amplifier with custom PCB layout. Focused on minimizing EMI on the output filter and achieving clean THD+N measurements.',
+        blurb: 'DIY SpO2 & Heart Rate Monitor PCB',
+        description: 'A compact, custom-designed PCB for a portable pulse oximeter that measures blood oxygen saturation (SpO2) and heart rate. Built to move the circuit off a messy breadboard and onto a clean, fabrication-ready layout, the board brings sensing, processing, user controls, and visual alerts together on a single footprint.',
         tech: ['KiCad', 'Analog Design', 'Audio'],
         images: [
             '/pcb test 3d model-1.png',
