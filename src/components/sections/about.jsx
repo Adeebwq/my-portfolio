@@ -224,7 +224,7 @@ const About = () => {
 
             {/* Disc positioned relative to the image container */}
             <div
-              className="absolute top-1/2 -translate-y-1/2 md:right-[4%] scale-[0.5] md:scale-100 origin-right z-80 pointer-events-auto"
+              className="absolute top-1/2 -translate-y-1/2 scale-[0.5] md:scale-100 origin-right z-300 pointer-events-auto"
             >
               <ThreeDisc radius={180} itemHeight={80} />
             </div>
